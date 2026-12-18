@@ -1,0 +1,9 @@
+{
+  "name": "FerFunCoins",
+  "short_name": "FerFunCoins",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#060a12",
+  "theme_color": "#060a12",
+  "lang": "es"
+}

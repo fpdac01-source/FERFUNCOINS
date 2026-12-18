@@ -1,0 +1,23 @@
+{
+  "_ayuda": "Bot de monedas de pump.fun (simulado). Porcentajes como número: 12 = 12 %. Se edita en GitHub y el bot lo aplica en su siguiente ejecución.",
+  "botActivo": true,
+  "modo": "simulado",
+  "capitalInicial": 200,
+  "baulUmbral": 200,
+  "huecos": 3,
+  "pctPorCompra": 10,
+  "volumenMin1h": 40000,
+  "subidaMin6hPct": 12,
+  "maxMinutosConOperacionesPor10": 6,
+  "stopPct": 8,
+  "trailingActivaPct": 15,
+  "trailingCaidaPct": 10,
+  "costePorOperacionPct": 1.5,
+  "sueloPct": 50,
+  "tormentaStopsSeguidos": 3,
+  "tormentaPausaMin": 60,
+  "esperaRecompraMin": 60,
+  "maxCandidatosPorEscaneo": 3,
+  "minutosPorEjecucion": 4.5,
+  "escanearCadaMin": 2
+}

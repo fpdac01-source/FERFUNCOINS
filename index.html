@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FerFunCoins · regla de tendencia</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#060a12">
+  <style>
+    :root {
+      --bg: #060a12; --panel: #0c1322; --card: #111a2e; --border: #1f2b45;
+      --text: #e6ecf7; --muted: #8a97b2; --up: #22c55e; --down: #ef4444; --accent: #60a5fa; --gold: #f5b942;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--text); font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; line-height: 1.45; }
+    header { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; padding: 14px 20px; background: var(--panel); border-bottom: 1px solid var(--border); }
+    h1 { font-size: 1.15rem; }
+    .badge { font-size: .75rem; padding: 3px 8px; border-radius: 999px; border: 1px solid var(--border); color: var(--muted); }
+    .badge.sim { color: var(--gold); border-color: #5a4515; }
+    main { max-width: 1150px; margin: 0 auto; padding: 16px; display: grid; gap: 16px; }
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+    .kpi { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; }
+    .kpi .l { font-size: .75rem; color: var(--muted); }
+    .kpi .v { font-family: var(--mono); font-size: 1.35rem; font-weight: 700; }
+    .kpi .s { font-size: .75rem; color: var(--muted); }
+    .panel { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+    .panel h2 { font-size: .95rem; padding: 12px 14px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; gap: 8px; }
+    .panel h2 small { color: var(--muted); font-weight: 400; }
+    .scroll { overflow-x: auto; max-height: 420px; overflow-y: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: .82rem; }
+    th, td { padding: 7px 10px; text-align: left; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    th { color: var(--muted); font-weight: 600; position: sticky; top: 0; background: var(--panel); }
+    td.num { font-family: var(--mono); text-align: right; }
+    td.wrap { white-space: normal; min-width: 220px; }
+    .up { color: var(--up); } .down { color: var(--down); } .muted { color: var(--muted); }
+    .rule { padding: 12px 14px; font-size: .86rem; display: grid; gap: 6px; }
+    .rule li { margin-left: 18px; }
+    .empty { padding: 16px; color: var(--muted); font-size: .85rem; }
+    #chart { width: 100%; height: 180px; display: block; }
+    .chart-wrap { padding: 10px 14px; }
+    .two { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    @media (min-width: 900px) { .two { grid-template-columns: 1fr 1fr; } }
+    a { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>FerFunCoins</h1>
+    <span class="badge sim">Cartera simulada · sin dinero real</span>
+    <span class="badge" id="updated">Cargando…</span>
+  </header>
+  <main>
+    <section class="kpis">
+      <div class="kpi"><div class="l">Total (en juego + baúl)</div><div class="v" id="k-total">–</div><div class="s" id="k-total-s"></div></div>
+      <div class="kpi"><div class="l">En juego</div><div class="v" id="k-trading">–</div><div class="s" id="k-cash"></div></div>
+      <div class="kpi"><div class="l">Baúl</div><div class="v" id="k-baul">–</div><div class="s" id="k-baul-s"></div></div>
+      <div class="kpi"><div class="l">Resultado de ventas</div><div class="v" id="k-net">–</div><div class="s" id="k-trades"></div></div>
+      <div class="kpi"><div class="l">Estado</div><div class="v" id="k-estado" style="font-size:1rem">–</div><div class="s" id="k-estado-s"></div></div>
+    </section>
+
+    <section class="panel">
+      <h2>Evolución del total <small id="chart-note"></small></h2>
+      <div class="chart-wrap"><svg id="chart" role="img" aria-label="Evolución del total de la cartera"></svg></div>
+    </section>
+
+    <section class="panel">
+      <h2>Posiciones abiertas <small id="pos-count"></small></h2>
+      <div class="scroll" id="positions"></div>
+    </section>
+
+    <div class="two">
+      <section class="panel">
+        <h2>Señales de la regla <small>monedas revisadas con velas de 1 min</small></h2>
+        <div class="scroll" id="signals"></div>
+      </section>
+      <section class="panel">
+        <h2>Operaciones</h2>
+        <div class="scroll" id="trades"></div>
+      </section>
+    </div>
+
+    <section class="panel">
+      <h2>La regla</h2>
+      <div class="rule" id="rule"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Registro del bot</h2>
+      <div class="scroll" id="logs"></div>
+    </section>
+  </main>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const usd = (n) => (n == null || isNaN(n)) ? '–' : n.toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' $';
+    const sgn = (n) => (n > 0 ? '+' : '') + usd(n);
+    const cls = (n) => n > 0 ? 'up' : n < 0 ? 'down' : '';
+    const pct = (n) => (n == null || isNaN(n)) ? '–' : (n > 0 ? '+' : '') + n.toLocaleString('es-ES', { maximumFractionDigits: 1 }) + ' %';
+    const time = (iso) => iso ? new Date(iso).toLocaleString('es-ES', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : '–';
+    const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const price = (p) => p == null ? '–' : p < 0.01 ? p.toExponential(3) : p.toPrecision(4);
+    const gtLink = (pool, text) => `<a href="https://www.geckoterminal.com/solana/pools/${encodeURIComponent(pool)}" target="_blank" rel="noopener">${esc(text)}</a>`;
+
+    function table(head, rows, empty) {
+      if (!rows.length) return `<div class="empty">${empty}</div>`;
+      return `<table><thead><tr>${head.map((h) => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table>`;
+    }
+
+    function render(s, logs) {
+      const c = s.cartera, cfg = s.config || {};
+      const posVal = c.posiciones.reduce((a, p) => a + p.cantidad * (p.ultimoPrecio ?? p.precioEntrada), 0);
+      const trading = c.efectivo + posVal, total = trading + c.baul;
+      const ini = cfg.capitalInicial || 200;
+      $('updated').textContent = 'Actualizado ' + time(s.actualizado);
+      $('k-total').textContent = usd(total);
+      $('k-total').className = 'v ' + cls(total - ini);
+      $('k-total-s').textContent = `${sgn(total - ini)} desde ${usd(ini)} (${time(s.creado)})`;
+      $('k-trading').textContent = usd(trading);
+      $('k-cash').textContent = `Efectivo ${usd(c.efectivo)} · posiciones ${usd(posVal)}`;
+      $('k-baul').textContent = usd(c.baul);
+      $('k-baul-s').textContent = `Aparta lo que pase de ${usd(cfg.baulUmbral)}`;
+      $('k-net').textContent = sgn(s.stats.resultadoNeto);
+      $('k-net').className = 'v ' + cls(s.stats.resultadoNeto);
+      $('k-trades').textContent = `${s.stats.compras} compras · ${s.stats.ganadas} ganadas, ${s.stats.perdidas} perdidas`;
+
+      const now = Date.now();
+      let estado = 'Buscando', sub = `${c.posiciones.length} de ${cfg.huecos} huecos ocupados`;
+      if (cfg.botActivo === false) estado = 'Apagado';
+      else if (s.tormentaHasta && Date.parse(s.tormentaHasta) > now) { estado = 'Tormenta'; sub = 'Sin compras hasta ' + time(s.tormentaHasta); }
+      else if (trading < ini * (cfg.sueloPct || 50) / 100) { estado = 'En el suelo'; sub = 'Sin compras: cartera bajo el suelo'; }
+      else if (c.posiciones.length >= cfg.huecos) estado = 'Huecos llenos';
+      $('k-estado').textContent = estado;
+      $('k-estado-s').textContent = sub;
+
+      $('pos-count').textContent = `${c.posiciones.length} de ${cfg.huecos}`;
+      $('positions').innerHTML = table(
+        ['Moneda', 'Entrada', 'Invertido', 'Precio entrada', 'Precio', 'Resultado', 'Máximo', 'Trailing'],
+        c.posiciones.map((p) => {
+          const r = (p.ultimoPrecio / p.precioEntrada - 1) * 100;
+          return `<tr><td>${gtLink(p.pool, p.simbolo)}</td><td>${time(p.entrada)}</td><td class="num">${usd(p.invertido)}</td>
+            <td class="num">${price(p.precioEntrada)}</td><td class="num">${price(p.ultimoPrecio)}</td>
+            <td class="num ${cls(r)}">${pct(r)}</td><td class="num">${pct((p.maximo / p.precioEntrada - 1) * 100)}</td>
+            <td>${p.trailingActivo ? 'Activo' : '<span class="muted">No</span>'}</td></tr>`;
+        }), 'Sin posiciones abiertas.');
+
+      $('signals').innerHTML = table(
+        ['Hora', 'Moneda', 'Sube 6 h', 'Min. con operaciones', '¿Cumple?', 'Qué pasó'],
+        s.senales.slice(0, 150).map((x) => `<tr><td>${time(x.fecha)}</td><td>${gtLink(x.pool, x.simbolo)}</td>
+          <td class="num ${cls(x.cambio6hPct)}">${pct(x.cambio6hPct)}</td><td class="num">${x.minutos1h ?? '–'} / 60</td>
+          <td>${x.cumple ? '<span class="up">Sí</span>' : '<span class="muted">No</span>'}</td>
+          <td class="wrap">${esc(x.accion === 'descartada' ? x.motivo : x.accion)}</td></tr>`),
+        'Todavía no ha revisado ninguna moneda.');
+
+      $('trades').innerHTML = table(
+        ['Hora', 'Tipo', 'Moneda', 'Importe', 'Resultado', 'Motivo'],
+        s.operaciones.slice(0, 150).map((o) => `<tr><td>${time(o.fecha)}</td><td>${o.tipo === 'compra' ? 'Compra' : 'Venta'}</td>
+          <td>${gtLink(o.pool, o.simbolo)}</td><td class="num">${usd(o.importe)}</td>
+          <td class="num ${cls(o.resultado)}">${o.tipo === 'venta' ? `${sgn(o.resultado)} (${pct(o.resultadoPct)})` : ''}</td>
+          <td class="wrap">${esc(o.tipo === 'venta' ? (o.motivo === 'stop' ? 'Stop' : 'Trailing') : o.motivo)}</td></tr>`),
+        'Sin operaciones todavía.');
+
+      const maxMin = Math.round((cfg.maxMinutosConOperacionesPor10 ?? 6) / 10 * 60);
+      $('rule').innerHTML = `
+        <p>Compra solo monedas graduadas de pump.fun (PumpSwap) con volumen de 1 h ≥ ${usd(cfg.volumenMin1h)} que además:</p>
+        <ul><li>Han subido al menos un <b>${cfg.subidaMin6hPct} %</b> en las últimas 6 horas.</li>
+        <li>Han tenido operaciones como mucho en <b>${cfg.maxMinutosConOperacionesPor10} de cada 10 minutos</b> en la última hora (≤ ${maxMin} de 60).</li></ul>
+        <p>Salidas: stop −${cfg.stopPct} %, trailing que se activa en +${cfg.trailingActivaPct} % y vende al bajar un ${cfg.trailingCaidaPct} % desde el máximo. Coste simulado ${cfg.costePorOperacionPct} % por operación (compra + venta).</p>
+        <p>Cartera: ${cfg.huecos} huecos, ${cfg.pctPorCompra} % de lo que está en juego por compra. Suelo: no compra si lo que está en juego baja del ${cfg.sueloPct} % del capital inicial. Tormenta: ${cfg.tormentaStopsSeguidos} stops seguidos paran las compras ${cfg.tormentaPausaMin} min. Baúl: aparta lo que pase de ${usd(cfg.baulUmbral)}.</p>
+        <p class="muted">Los valores se cambian en config.json del repositorio.</p>`;
+
+      $('logs').innerHTML = table(['Hora', 'Tipo', 'Mensaje'],
+        (logs || []).slice(0, 120).map((l) => `<tr><td>${time(l.t)}</td><td>${esc(l.nivel)}</td><td class="wrap">${esc(l.msg)}</td></tr>`),
+        'Sin registros.');
+
+      drawChart(s.curva || [], ini);
+    }
+
+    function drawChart(points, ini) {
+      const svg = $('chart');
+      const W = svg.clientWidth || 800, H = 180, pad = { l: 56, r: 10, t: 10, b: 22 };
+      svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+      if (points.length < 2) { svg.innerHTML = `<text x="${W / 2}" y="${H / 2}" fill="#8a97b2" text-anchor="middle" font-size="13">La línea aparece tras unas cuantas ejecuciones.</text>`; return; }
+      const xs = points.map((p) => Date.parse(p.t)), ys = points.map((p) => p.total);
+      const x0 = Math.min(...xs), x1 = Math.max(...xs);
+      let y0 = Math.min(ini, ...ys), y1 = Math.max(ini, ...ys);
+      if (y1 - y0 < 1) { y0 -= 1; y1 += 1; }
+      const X = (x) => pad.l + (x - x0) / (x1 - x0 || 1) * (W - pad.l - pad.r);
+      const Y = (y) => pad.t + (1 - (y - y0) / (y1 - y0)) * (H - pad.t - pad.b);
+      const d = points.map((p, i) => `${i ? 'L' : 'M'}${X(xs[i]).toFixed(1)},${Y(p.total).toFixed(1)}`).join('');
+      const last = ys[ys.length - 1];
+      const color = last >= ini ? '#22c55e' : '#ef4444';
+      svg.innerHTML = `
+        <line x1="${pad.l}" x2="${W - pad.r}" y1="${Y(ini)}" y2="${Y(ini)}" stroke="#1f2b45" stroke-dasharray="4 4"/>
+        <text x="${pad.l - 6}" y="${Y(y1) + 4}" fill="#8a97b2" font-size="11" text-anchor="end">${y1.toFixed(0)} $</text>
+        <text x="${pad.l - 6}" y="${Y(y0)}" fill="#8a97b2" font-size="11" text-anchor="end">${y0.toFixed(0)} $</text>
+        <text x="${pad.l - 6}" y="${Y(ini) + 4}" fill="#8a97b2" font-size="11" text-anchor="end">${ini} $</text>
+        <text x="${pad.l}" y="${H - 4}" fill="#8a97b2" font-size="11">${time(points[0].t)}</text>
+        <text x="${W - pad.r}" y="${H - 4}" fill="#8a97b2" font-size="11" text-anchor="end">${time(points[points.length - 1].t)}</text>
+        <path d="${d}" fill="none" stroke="${color}" stroke-width="2"/>`;
+      $('chart-note').textContent = `${points.length} puntos`;
+    }
+
+    async function load() {
+      const t = Date.now();
+      try {
+        const [s, l] = await Promise.all([
+          fetch(`./bot/data/state.json?t=${t}`, { cache: 'no-store' }).then((r) => r.ok ? r.json() : null),
+          fetch(`./bot/data/logs.json?t=${t}`, { cache: 'no-store' }).then((r) => r.ok ? r.json() : []).catch(() => [])
+        ]);
+        if (!s) { $('updated').textContent = 'El bot aún no ha guardado datos'; return; }
+        render(s, l);
+      } catch (e) {
+        $('updated').textContent = 'No se pudieron cargar los datos';
+      }
+    }
+    load();
+    setInterval(load, 60000);
+    window.addEventListener('resize', load);
+  </script>
+</body>
+</html>

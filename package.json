@@ -1,0 +1,8 @@
+{
+  "name": "ferfuncoins",
+  "version": "1.0.0",
+  "description": "Bot simulado de monedas graduadas de pump.fun con la regla de tendencia",
+  "main": "bot/run.js",
+  "scripts": { "start": "node bot/run.js", "test": "node bot/test.js" },
+  "engines": { "node": ">=18.0.0" }
+}
