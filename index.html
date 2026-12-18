@@ -6,6 +6,8 @@
   <title>FerFunCoins · regla de tendencia</title>
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#060a12">
+  <link rel="icon" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
   <style>
     :root {
       --bg: #060a12; --panel: #0c1322; --card: #111a2e; --border: #1f2b45;
@@ -214,6 +216,7 @@
         $('updated').textContent = 'No se pudieron cargar los datos';
       }
     }
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
     load();
     setInterval(load, 60000);
     window.addEventListener('resize', load);
