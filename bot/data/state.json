@@ -1,7 +1,7 @@
 {
  "version": 1,
  "creado": "2026-12-19T13:41:33.395Z",
- "actualizado": "2026-12-19T13:45:33.581Z",
+ "actualizado": "2026-12-19T14:13:59.668Z",
  "cartera": {
   "efectivo": 200,
   "baul": 0,
@@ -9,6 +9,28 @@
  },
  "operaciones": [],
  "senales": [
+  {
+   "fecha": "2026-12-19T14:12:25.716Z",
+   "simbolo": "WHOSRIGHT",
+   "pool": "FhUSiJj4uSE9egkEWk7VQAvxi2F5JKD4EkkRjSbkWRqn",
+   "vol1h": 71885,
+   "cambio6hPct": null,
+   "minutos1h": null,
+   "cumple": false,
+   "motivo": "menos de 6 h de historia",
+   "accion": "descartada"
+  },
+  {
+   "fecha": "2026-12-19T14:12:12.736Z",
+   "simbolo": "three",
+   "pool": "5ByL7MZoLABYnwMPZKPKjf4MGkZ7FeBzrAnos19Pre2z",
+   "vol1h": 103539,
+   "cambio6hPct": 83.44,
+   "minutos1h": 60,
+   "cumple": false,
+   "motivo": "operaciones en 60 de 60 min (máx. 36)",
+   "accion": "descartada"
+  },
   {
    "fecha": "2026-12-19T13:44:12.710Z",
    "simbolo": "three",
@@ -46,6 +68,12 @@
  "curva": [
   {
    "t": "2026-12-19T13:45:33.581Z",
+   "total": 200,
+   "enJuego": 200,
+   "baul": 0
+  },
+  {
+   "t": "2026-12-19T14:13:59.668Z",
    "total": 200,
    "enJuego": 200,
    "baul": 0
