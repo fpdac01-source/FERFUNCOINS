@@ -1,7 +1,7 @@
 {
  "version": 1,
  "creado": "2026-12-19T13:41:33.395Z",
- "actualizado": "2026-12-19T14:43:16.928Z",
+ "actualizado": "2026-12-19T15:09:16.188Z",
  "cartera": {
   "efectivo": 200,
   "baul": 0,
@@ -9,6 +9,39 @@
  },
  "operaciones": [],
  "senales": [
+  {
+   "fecha": "2026-12-19T15:07:55.704Z",
+   "simbolo": "AgenC",
+   "pool": "BUMh6YebpBvAh4by4oTGJUvzQ9CvH6dqPgrZvXFDMwC1",
+   "vol1h": 50228,
+   "cambio6hPct": 16.3,
+   "minutos1h": 60,
+   "cumple": false,
+   "motivo": "operaciones en 60 de 60 min (máx. 36)",
+   "accion": "descartada"
+  },
+  {
+   "fecha": "2026-12-19T15:07:42.146Z",
+   "simbolo": "RATTLE",
+   "pool": "AiGRqBm8zaM3ZKrEdDCg3bsTZYoh2YBvx71hzUSz5AXA",
+   "vol1h": 56704,
+   "cambio6hPct": 13.83,
+   "minutos1h": 59,
+   "cumple": false,
+   "motivo": "operaciones en 59 de 60 min (máx. 36)",
+   "accion": "descartada"
+  },
+  {
+   "fecha": "2026-12-19T15:07:29.168Z",
+   "simbolo": "three",
+   "pool": "5ByL7MZoLABYnwMPZKPKjf4MGkZ7FeBzrAnos19Pre2z",
+   "vol1h": 67600,
+   "cambio6hPct": 59.94,
+   "minutos1h": 59,
+   "cumple": false,
+   "motivo": "operaciones en 59 de 60 min (máx. 36)",
+   "accion": "descartada"
+  },
   {
    "fecha": "2026-12-19T14:43:16.928Z",
    "simbolo": "RATTLE",
@@ -146,6 +179,12 @@
   },
   {
    "t": "2026-12-19T14:43:16.928Z",
+   "total": 200,
+   "enJuego": 200,
+   "baul": 0
+  },
+  {
+   "t": "2026-12-19T15:09:16.188Z",
    "total": 200,
    "enJuego": 200,
    "baul": 0
