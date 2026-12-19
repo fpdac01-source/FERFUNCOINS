@@ -1,7 +1,7 @@
 {
  "version": 1,
  "creado": "2026-12-19T13:41:33.395Z",
- "actualizado": "2026-12-19T17:05:39.416Z",
+ "actualizado": "2026-12-19T17:29:41.591Z",
  "cartera": {
   "efectivo": 200,
   "baul": 0,
@@ -9,6 +9,28 @@
  },
  "operaciones": [],
  "senales": [
+  {
+   "fecha": "2026-12-19T17:28:27.704Z",
+   "simbolo": "HUG",
+   "pool": "9MBQrnzokQtjvAdgRJMx9pJBefFwJxXuNeHRGaW8f2BJ",
+   "vol1h": 274651,
+   "cambio6hPct": null,
+   "minutos1h": null,
+   "cumple": false,
+   "motivo": "menos de 6 h de historia",
+   "accion": "descartada"
+  },
+  {
+   "fecha": "2026-12-19T17:27:54.719Z",
+   "simbolo": "XPAY",
+   "pool": "GsVhVz69sduARfKSzHRhq4fxuyVceRfdf5eBryQZgHxp",
+   "vol1h": 330355,
+   "cambio6hPct": null,
+   "minutos1h": null,
+   "cumple": false,
+   "motivo": "menos de 6 h de historia",
+   "accion": "descartada"
+  },
   {
    "fecha": "2026-12-19T17:04:05.551Z",
    "simbolo": "ANY",
@@ -374,6 +396,12 @@
   },
   {
    "t": "2026-12-19T17:05:39.416Z",
+   "total": 200,
+   "enJuego": 200,
+   "baul": 0
+  },
+  {
+   "t": "2026-12-19T17:29:41.591Z",
    "total": 200,
    "enJuego": 200,
    "baul": 0
