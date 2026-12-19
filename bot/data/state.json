@@ -1,7 +1,7 @@
 {
  "version": 1,
  "creado": "2026-12-19T13:41:33.395Z",
- "actualizado": "2026-12-19T18:16:12.376Z",
+ "actualizado": "2026-12-19T18:49:37.064Z",
  "cartera": {
   "efectivo": 200,
   "baul": 0,
@@ -9,6 +9,39 @@
  },
  "operaciones": [],
  "senales": [
+  {
+   "fecha": "2026-12-19T18:48:16.230Z",
+   "simbolo": "Santa",
+   "pool": "AZQvhqNywuGhxTsgbueptztncTQ3Q8FTWnMffwrCu6od",
+   "vol1h": 132281,
+   "cambio6hPct": 97.74,
+   "minutos1h": 59,
+   "cumple": false,
+   "motivo": "operaciones en 59 de 60 min (máx. 36)",
+   "accion": "descartada"
+  },
+  {
+   "fecha": "2026-12-19T18:48:03.045Z",
+   "simbolo": "SixM",
+   "pool": "5jUWCq5Z7RZGXuP6xt5cpPvwYB1zXPJPoii5fiNL7Kts",
+   "vol1h": 381907,
+   "cambio6hPct": null,
+   "minutos1h": null,
+   "cumple": false,
+   "motivo": "menos de 6 h de historia",
+   "accion": "descartada"
+  },
+  {
+   "fecha": "2026-12-19T18:47:50.040Z",
+   "simbolo": "NR",
+   "pool": "8X66ij6x4s67JcuCEUyAFEokrsWy4aQSvuj9dmfkXmUG",
+   "vol1h": 480308,
+   "cambio6hPct": null,
+   "minutos1h": null,
+   "cumple": false,
+   "motivo": "menos de 6 h de historia",
+   "accion": "descartada"
+  },
   {
    "fecha": "2026-12-19T18:14:38.429Z",
    "simbolo": "HUG",
@@ -458,6 +491,12 @@
   },
   {
    "t": "2026-12-19T18:16:12.376Z",
+   "total": 200,
+   "enJuego": 200,
+   "baul": 0
+  },
+  {
+   "t": "2026-12-19T18:49:37.064Z",
    "total": 200,
    "enJuego": 200,
    "baul": 0
