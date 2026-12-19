@@ -1,7 +1,7 @@
 {
  "version": 1,
  "creado": "2026-12-19T13:41:33.395Z",
- "actualizado": "2026-12-19T21:12:57.649Z",
+ "actualizado": "2026-12-19T21:40:13.263Z",
  "cartera": {
   "efectivo": 200,
   "baul": 0,
@@ -9,6 +9,72 @@
  },
  "operaciones": [],
  "senales": [
+  {
+   "fecha": "2026-12-19T21:40:13.262Z",
+   "simbolo": "XPAY",
+   "pool": "GsVhVz69sduARfKSzHRhq4fxuyVceRfdf5eBryQZgHxp",
+   "vol1h": 377298,
+   "cambio6hPct": 70.74,
+   "minutos1h": 52,
+   "cumple": false,
+   "motivo": "operaciones en 52 de 60 min (máx. 36)",
+   "accion": "descartada"
+  },
+  {
+   "fecha": "2026-12-19T21:40:00.008Z",
+   "simbolo": "Pincer1",
+   "pool": "FPYAc7dcARRzLrNjgh2FnUesyynC5eNFvJPg6GchhPZv",
+   "vol1h": 531014,
+   "cambio6hPct": null,
+   "minutos1h": null,
+   "cumple": false,
+   "motivo": "menos de 6 h de historia",
+   "accion": "descartada"
+  },
+  {
+   "fecha": "2026-12-19T21:39:47.004Z",
+   "simbolo": "INSTAR",
+   "pool": "EpqFnqfWKbn2d3knHJAHSCi5do8t2pcYHXTHtjRXWGfw",
+   "vol1h": 559053,
+   "cambio6hPct": null,
+   "minutos1h": null,
+   "cumple": false,
+   "motivo": "menos de 6 h de historia",
+   "accion": "descartada"
+  },
+  {
+   "fecha": "2026-12-19T21:36:12.899Z",
+   "simbolo": "XPAY",
+   "pool": "GsVhVz69sduARfKSzHRhq4fxuyVceRfdf5eBryQZgHxp",
+   "vol1h": 410797,
+   "cambio6hPct": 70.77,
+   "minutos1h": 56,
+   "cumple": false,
+   "motivo": "operaciones en 56 de 60 min (máx. 36)",
+   "accion": "descartada"
+  },
+  {
+   "fecha": "2026-12-19T21:35:59.908Z",
+   "simbolo": "Pincer1",
+   "pool": "FPYAc7dcARRzLrNjgh2FnUesyynC5eNFvJPg6GchhPZv",
+   "vol1h": 509654,
+   "cambio6hPct": null,
+   "minutos1h": null,
+   "cumple": false,
+   "motivo": "menos de 6 h de historia",
+   "accion": "descartada"
+  },
+  {
+   "fecha": "2026-12-19T21:35:46.778Z",
+   "simbolo": "INSTAR",
+   "pool": "EpqFnqfWKbn2d3knHJAHSCi5do8t2pcYHXTHtjRXWGfw",
+   "vol1h": 580477,
+   "cambio6hPct": null,
+   "minutos1h": null,
+   "cumple": false,
+   "motivo": "menos de 6 h de historia",
+   "accion": "descartada"
+  },
   {
    "fecha": "2026-12-19T21:11:23.749Z",
    "simbolo": "BAWK",
@@ -747,6 +813,12 @@
   },
   {
    "t": "2026-12-19T21:12:57.649Z",
+   "total": 200,
+   "enJuego": 200,
+   "baul": 0
+  },
+  {
+   "t": "2026-12-19T21:40:13.263Z",
    "total": 200,
    "enJuego": 200,
    "baul": 0
