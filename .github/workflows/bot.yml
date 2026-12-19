@@ -1,0 +1,42 @@
+name: FerFunCoins bot (simulado)
+
+on:
+  schedule:
+    # Cada 5 minutos. GitHub puede retrasar las ejecuciones programadas unos minutos.
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ferfuncoins-bot
+  cancel-in-progress: false
+
+jobs:
+  run-bot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Pruebas del motor
+        run: node bot/test.js
+
+      - name: Ejecutar el bot (cartera simulada)
+        run: node bot/run.js
+
+      - name: Guardar estado y logs
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "FerFunCoins Bot"
+          git add bot/data/state.json bot/data/logs.json
+          if ! git diff --staged --quiet; then
+            git commit -m "chore(data): estado y logs [skip ci]"
+            git pull --rebase origin main
+            git push origin main
+          fi
