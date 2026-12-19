@@ -1,7 +1,7 @@
 {
  "version": 1,
  "creado": "2026-12-19T13:41:33.395Z",
- "actualizado": "2026-12-19T17:54:59.665Z",
+ "actualizado": "2026-12-19T18:16:12.376Z",
  "cartera": {
   "efectivo": 200,
   "baul": 0,
@@ -9,6 +9,28 @@
  },
  "operaciones": [],
  "senales": [
+  {
+   "fecha": "2026-12-19T18:14:38.429Z",
+   "simbolo": "HUG",
+   "pool": "9MBQrnzokQtjvAdgRJMx9pJBefFwJxXuNeHRGaW8f2BJ",
+   "vol1h": 84493,
+   "cambio6hPct": null,
+   "minutos1h": null,
+   "cumple": false,
+   "motivo": "menos de 6 h de historia",
+   "accion": "descartada"
+  },
+  {
+   "fecha": "2026-12-19T18:14:25.342Z",
+   "simbolo": "SixM",
+   "pool": "7e8Ff5B5rcvGEPmCGEUSuF4WaGCULBhbeFGSJAohttUp",
+   "vol1h": 313536,
+   "cambio6hPct": null,
+   "minutos1h": null,
+   "cumple": false,
+   "motivo": "menos de 6 h de historia",
+   "accion": "descartada"
+  },
   {
    "fecha": "2026-12-19T17:54:59.664Z",
    "simbolo": "HUG",
@@ -430,6 +452,12 @@
   },
   {
    "t": "2026-12-19T17:54:59.665Z",
+   "total": 200,
+   "enJuego": 200,
+   "baul": 0
+  },
+  {
+   "t": "2026-12-19T18:16:12.376Z",
    "total": 200,
    "enJuego": 200,
    "baul": 0
