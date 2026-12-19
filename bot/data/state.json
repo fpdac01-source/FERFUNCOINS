@@ -1,7 +1,7 @@
 {
  "version": 1,
  "creado": "2026-12-19T13:41:33.395Z",
- "actualizado": "2026-12-19T14:13:59.668Z",
+ "actualizado": "2026-12-19T14:43:16.928Z",
  "cartera": {
   "efectivo": 200,
   "baul": 0,
@@ -9,6 +9,72 @@
  },
  "operaciones": [],
  "senales": [
+  {
+   "fecha": "2026-12-19T14:43:16.928Z",
+   "simbolo": "RATTLE",
+   "pool": "AiGRqBm8zaM3ZKrEdDCg3bsTZYoh2YBvx71hzUSz5AXA",
+   "vol1h": 50532,
+   "cambio6hPct": 20.49,
+   "minutos1h": 59,
+   "cumple": false,
+   "motivo": "operaciones en 59 de 60 min (máx. 36)",
+   "accion": "descartada"
+  },
+  {
+   "fecha": "2026-12-19T14:43:03.903Z",
+   "simbolo": "WHOSRIGHT",
+   "pool": "FhUSiJj4uSE9egkEWk7VQAvxi2F5JKD4EkkRjSbkWRqn",
+   "vol1h": 57472,
+   "cambio6hPct": null,
+   "minutos1h": null,
+   "cumple": false,
+   "motivo": "menos de 6 h de historia",
+   "accion": "descartada"
+  },
+  {
+   "fecha": "2026-12-19T14:42:50.905Z",
+   "simbolo": "three",
+   "pool": "5ByL7MZoLABYnwMPZKPKjf4MGkZ7FeBzrAnos19Pre2z",
+   "vol1h": 109966,
+   "cambio6hPct": 73.26,
+   "minutos1h": 59,
+   "cumple": false,
+   "motivo": "operaciones en 59 de 60 min (máx. 36)",
+   "accion": "descartada"
+  },
+  {
+   "fecha": "2026-12-19T14:39:16.788Z",
+   "simbolo": "RATTLE",
+   "pool": "AiGRqBm8zaM3ZKrEdDCg3bsTZYoh2YBvx71hzUSz5AXA",
+   "vol1h": 54096,
+   "cambio6hPct": 32.98,
+   "minutos1h": 59,
+   "cumple": false,
+   "motivo": "operaciones en 59 de 60 min (máx. 36)",
+   "accion": "descartada"
+  },
+  {
+   "fecha": "2026-12-19T14:39:03.898Z",
+   "simbolo": "WHOSRIGHT",
+   "pool": "FhUSiJj4uSE9egkEWk7VQAvxi2F5JKD4EkkRjSbkWRqn",
+   "vol1h": 60371,
+   "cambio6hPct": null,
+   "minutos1h": null,
+   "cumple": false,
+   "motivo": "menos de 6 h de historia",
+   "accion": "descartada"
+  },
+  {
+   "fecha": "2026-12-19T14:38:50.767Z",
+   "simbolo": "three",
+   "pool": "5ByL7MZoLABYnwMPZKPKjf4MGkZ7FeBzrAnos19Pre2z",
+   "vol1h": 109772,
+   "cambio6hPct": 82.85,
+   "minutos1h": 59,
+   "cumple": false,
+   "motivo": "operaciones en 59 de 60 min (máx. 36)",
+   "accion": "descartada"
+  },
   {
    "fecha": "2026-12-19T14:12:25.716Z",
    "simbolo": "WHOSRIGHT",
@@ -74,6 +140,12 @@
   },
   {
    "t": "2026-12-19T14:13:59.668Z",
+   "total": 200,
+   "enJuego": 200,
+   "baul": 0
+  },
+  {
+   "t": "2026-12-19T14:43:16.928Z",
    "total": 200,
    "enJuego": 200,
    "baul": 0
