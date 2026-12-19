@@ -1,5 +1,20 @@
 [
  {
+  "t": "2026-12-19T19:24:56.952Z",
+  "nivel": "ESCANEO",
+  "msg": "20 pools, 0 pasan volumen y pump.fun, 0 suben en 6 h; miro 0"
+ },
+ {
+  "t": "2026-12-19T19:22:56.890Z",
+  "nivel": "ESCANEO",
+  "msg": "20 pools, 5 pasan volumen y pump.fun, 5 suben en 6 h; miro 3"
+ },
+ {
+  "t": "2026-12-19T19:20:56.865Z",
+  "nivel": "ESCANEO",
+  "msg": "20 pools, 0 pasan volumen y pump.fun, 0 suben en 6 h; miro 0"
+ },
+ {
   "t": "2026-12-19T18:49:37.063Z",
   "nivel": "ESCANEO",
   "msg": "20 pools, 0 pasan volumen y pump.fun, 0 suben en 6 h; miro 0"
