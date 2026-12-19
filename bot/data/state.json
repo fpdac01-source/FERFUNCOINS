@@ -1,7 +1,7 @@
 {
  "version": 1,
  "creado": "2026-12-19T13:41:33.395Z",
- "actualizado": "2026-12-19T21:40:13.263Z",
+ "actualizado": "2026-12-19T22:04:09.789Z",
  "cartera": {
   "efectivo": 200,
   "baul": 0,
@@ -9,6 +9,39 @@
  },
  "operaciones": [],
  "senales": [
+  {
+   "fecha": "2026-12-19T22:02:48.771Z",
+   "simbolo": "INSTAR",
+   "pool": "EpqFnqfWKbn2d3knHJAHSCi5do8t2pcYHXTHtjRXWGfw",
+   "vol1h": 244435,
+   "cambio6hPct": null,
+   "minutos1h": null,
+   "cumple": false,
+   "motivo": "menos de 6 h de historia",
+   "accion": "descartada"
+  },
+  {
+   "fecha": "2026-12-19T22:02:35.784Z",
+   "simbolo": "Pincer1",
+   "pool": "FPYAc7dcARRzLrNjgh2FnUesyynC5eNFvJPg6GchhPZv",
+   "vol1h": 347668,
+   "cambio6hPct": null,
+   "minutos1h": null,
+   "cumple": false,
+   "motivo": "menos de 6 h de historia",
+   "accion": "descartada"
+  },
+  {
+   "fecha": "2026-12-19T22:02:22.950Z",
+   "simbolo": "TENEO",
+   "pool": "8NbytZ8XmmYrTmf4PVp9CBBS7SJtAcCuTMsZswqTyonh",
+   "vol1h": 388383,
+   "cambio6hPct": 82.9,
+   "minutos1h": 60,
+   "cumple": false,
+   "motivo": "operaciones en 60 de 60 min (máx. 36)",
+   "accion": "descartada"
+  },
   {
    "fecha": "2026-12-19T21:40:13.262Z",
    "simbolo": "XPAY",
@@ -819,6 +852,12 @@
   },
   {
    "t": "2026-12-19T21:40:13.263Z",
+   "total": 200,
+   "enJuego": 200,
+   "baul": 0
+  },
+  {
+   "t": "2026-12-19T22:04:09.789Z",
    "total": 200,
    "enJuego": 200,
    "baul": 0
