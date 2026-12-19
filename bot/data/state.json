@@ -1,0 +1,86 @@
+{
+ "version": 1,
+ "creado": "2026-12-19T13:41:33.395Z",
+ "actualizado": "2026-12-19T13:45:33.581Z",
+ "cartera": {
+  "efectivo": 200,
+  "baul": 0,
+  "posiciones": []
+ },
+ "operaciones": [],
+ "senales": [
+  {
+   "fecha": "2026-12-19T13:44:12.710Z",
+   "simbolo": "three",
+   "pool": "5ByL7MZoLABYnwMPZKPKjf4MGkZ7FeBzrAnos19Pre2z",
+   "vol1h": 49209,
+   "cambio6hPct": 37.69,
+   "minutos1h": 59,
+   "cumple": false,
+   "motivo": "operaciones en 59 de 60 min (máx. 36)",
+   "accion": "descartada"
+  },
+  {
+   "fecha": "2026-12-19T13:43:59.714Z",
+   "simbolo": "RATTLE",
+   "pool": "AiGRqBm8zaM3ZKrEdDCg3bsTZYoh2YBvx71hzUSz5AXA",
+   "vol1h": 63815,
+   "cambio6hPct": 69.56,
+   "minutos1h": 60,
+   "cumple": false,
+   "motivo": "operaciones en 60 de 60 min (máx. 36)",
+   "accion": "descartada"
+  },
+  {
+   "fecha": "2026-12-19T13:43:46.541Z",
+   "simbolo": "WHOSRIGHT",
+   "pool": "FhUSiJj4uSE9egkEWk7VQAvxi2F5JKD4EkkRjSbkWRqn",
+   "vol1h": 86696,
+   "cambio6hPct": null,
+   "minutos1h": null,
+   "cumple": false,
+   "motivo": "menos de 6 h de historia",
+   "accion": "descartada"
+  }
+ ],
+ "curva": [
+  {
+   "t": "2026-12-19T13:45:33.581Z",
+   "total": 200,
+   "enJuego": 200,
+   "baul": 0
+  }
+ ],
+ "stopsSeguidos": 0,
+ "tormentaHasta": null,
+ "ultimasVentas": {},
+ "stats": {
+  "compras": 0,
+  "ventas": 0,
+  "ganadas": 0,
+  "perdidas": 0,
+  "resultadoNeto": 0
+ },
+ "config": {
+  "botActivo": true,
+  "modo": "simulado",
+  "capitalInicial": 200,
+  "baulUmbral": 200,
+  "huecos": 3,
+  "pctPorCompra": 10,
+  "volumenMin1h": 40000,
+  "subidaMin6hPct": 12,
+  "maxMinutosConOperacionesPor10": 6,
+  "stopPct": 8,
+  "trailingActivaPct": 15,
+  "trailingCaidaPct": 10,
+  "costePorOperacionPct": 1.5,
+  "sueloPct": 50,
+  "tormentaStopsSeguidos": 3,
+  "tormentaPausaMin": 60,
+  "esperaRecompraMin": 60,
+  "maxCandidatosPorEscaneo": 3,
+  "minutosPorEjecucion": 4.5,
+  "escanearCadaMin": 2
+ }
+}
