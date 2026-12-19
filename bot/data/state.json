@@ -1,7 +1,7 @@
 {
  "version": 1,
  "creado": "2026-12-19T13:41:33.395Z",
- "actualizado": "2026-12-19T20:47:12.550Z",
+ "actualizado": "2026-12-19T21:12:57.649Z",
  "cartera": {
   "efectivo": 200,
   "baul": 0,
@@ -9,6 +9,28 @@
  },
  "operaciones": [],
  "senales": [
+  {
+   "fecha": "2026-12-19T21:11:23.749Z",
+   "simbolo": "BAWK",
+   "pool": "6W2rCGgHgS9XDFP6p3UWcjk2Q5zvceysvJj8kq9keEi2",
+   "vol1h": 130090,
+   "cambio6hPct": 62.61,
+   "minutos1h": 60,
+   "cumple": false,
+   "motivo": "operaciones en 60 de 60 min (máx. 36)",
+   "accion": "descartada"
+  },
+  {
+   "fecha": "2026-12-19T21:11:10.661Z",
+   "simbolo": "INSTAR",
+   "pool": "EpqFnqfWKbn2d3knHJAHSCi5do8t2pcYHXTHtjRXWGfw",
+   "vol1h": 731514,
+   "cambio6hPct": null,
+   "minutos1h": null,
+   "cumple": false,
+   "motivo": "menos de 6 h de historia",
+   "accion": "descartada"
+  },
   {
    "fecha": "2026-12-19T20:47:12.549Z",
    "simbolo": "Bella",
@@ -719,6 +741,12 @@
   },
   {
    "t": "2026-12-19T20:47:12.550Z",
+   "total": 200,
+   "enJuego": 200,
+   "baul": 0
+  },
+  {
+   "t": "2026-12-19T21:12:57.649Z",
    "total": 200,
    "enJuego": 200,
    "baul": 0
